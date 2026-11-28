@@ -1,20 +1,76 @@
 package com.example.cafemob
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import datos
+import pedidos.listapedidos
 
 class MainActivity : AppCompatActivity() {
+
+    lateinit var Nombre : EditText
+    lateinit var Correo: EditText
+    lateinit var NumTel: EditText
+    lateinit var Guardar: Button
+    lateinit var Ver: Button
+    lateinit var TipoB: Spinner
+    lateinit var Size: Spinner
+    lateinit var Llevar: CheckBox
+    lateinit var Obs: EditText
+    lateinit var Total : EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+
+        Nombre = findViewById<EditText>(R.id.nombreMain)
+        Correo = findViewById<EditText>(R.id.correoMain)
+        NumTel = findViewById<EditText>(R.id.numtelMain)
+        Guardar = findViewById<Button>(R.id.guardarMain)
+        Ver = findViewById<Button>(R.id.verMain)
+        TipoB = findViewById<Spinner>(R.id.tipobebidaMain)
+        Size = findViewById<Spinner>(R.id.sizeMain)
+        Llevar = findViewById<CheckBox>(R.id.llevarcheckMain)
+        Obs = findViewById<EditText>(R.id.observacionesMain)
+        Total = findViewById<EditText>(R.id.totalMain)
+        val toolbar : Toolbar=findViewById(R.id.toolbar)
+
+        val tipob = arrayOf("Espresso", "Americano", "Cappuccino", "Latte")
+        val size = arrayOf("Small", "Medium", "Big")
+
+        Guardar.setOnClickListener{ guardar() }
+        Ver.setOnClickListener { ver() }
+
+        TipoB.adapter= ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, tipob)
+        Size.adapter= ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, size)
+    }
+
+    fun ver() {
+        TODO("Not yet implemented")
+    }
+
+    fun guardar() {
+        val info = datos(
+            nombre = Nombre.text.toString(),
+            correo = Correo.text.toString(),
+            numerotel = NumTel.text.toString(),
+            costo = Total.text.toString().toDoubleOrNull()?:0.0,
+            tipobebida = TipoB.selectedItem.toString(),
+            llevar = Llevar.isChecked,
+            size = Size.selectedItem.toString(),
+            obser = Obs.text.toString()
+        )
+        listapedidos.add(info)
+        Toast.makeText(this,"Pedido Guardado",Toast.LENGTH_LONG).show()
     }
 }
