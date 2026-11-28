@@ -22,7 +22,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Ver"
+            android:name=".ver"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".tarjeta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

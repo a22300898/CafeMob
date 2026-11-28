@@ -1,5 +1,6 @@
 package com.example.cafemob
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -44,6 +45,7 @@ class MainActivity : AppCompatActivity() {
         Obs = findViewById<EditText>(R.id.observacionesMain)
         Total = findViewById<EditText>(R.id.totalMain)
         val toolbar : Toolbar=findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
 
         val tipob = arrayOf("Espresso", "Americano", "Cappuccino", "Latte")
         val size = arrayOf("Small", "Medium", "Big")
@@ -56,7 +58,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun ver() {
-        TODO("Not yet implemented")
+        var mostrar= Intent(this, ver::class.java)
+        startActivity(mostrar)
     }
 
     fun guardar() {

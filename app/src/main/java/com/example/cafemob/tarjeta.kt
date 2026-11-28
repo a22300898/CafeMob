@@ -1,0 +1,55 @@
+package com.example.cafemob
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class tarjeta : AppCompatActivity() {
+    lateinit var NombreC : TextView
+    lateinit var CorreoC: TextView
+    lateinit var NumTelC: TextView
+    lateinit var Marcar: Button
+    lateinit var TipoBC: TextView
+    lateinit var SizeC: TextView
+    lateinit var LlevarC: TextView
+    lateinit var ObsC: TextView
+    lateinit var TotalC: TextView
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_tarjeta)
+        NombreC = findViewById<TextView>(R.id.nombreCard)
+        CorreoC = findViewById<TextView>(R.id.correoCard)
+        NumTelC = findViewById<TextView>(R.id.numtelCard)
+        Marcar = findViewById<Button>(R.id.btnMarcar)
+        TipoBC = findViewById<TextView>(R.id.tipobebidaCard)
+        SizeC = findViewById<TextView>(R.id.sizeCard)
+        LlevarC = findViewById<TextView>(R.id.llevarCard)
+        ObsC = findViewById<TextView>(R.id.observacionesCard)
+        TotalC = findViewById<TextView>(R.id.totalCard)
+
+        Marcar.setOnClickListener { marcar() }
+
+        val posicion: Int
+        posicion=intent.getIntExtra("pos", -1)
+        val item=pedidos.listapedidos[posicion]
+        NombreC.text=item.nombre
+        CorreoC.text=item.correo
+        NumTelC.text=item.numerotel
+        TipoBC.text=item.tipobebida
+        SizeC.text=item.size
+
+
+    }
+
+    fun marcar() {
+        TODO("Not yet implemented")
+    }
+}
