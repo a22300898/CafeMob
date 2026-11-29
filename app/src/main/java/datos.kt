@@ -8,3 +8,6 @@ data class datos(
     val size: String,
     val obser: String
 )
+{
+    var marcado: Boolean = false
+}
