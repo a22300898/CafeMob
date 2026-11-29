@@ -46,6 +46,10 @@ class ver : AppCompatActivity() {
             val modificar = Intent(this, modificar::class.java)
             startActivity(modificar)
         }
+        if (item.getItemId() == R.id.opt4){
+            val eliminar = Intent(this, eliminar::class.java)
+            startActivity(eliminar)
+        }
         return super.onOptionsItemSelected(item)
     }
 }
