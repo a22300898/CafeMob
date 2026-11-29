@@ -2,6 +2,8 @@ package com.example.cafemob
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
@@ -75,5 +77,23 @@ class MainActivity : AppCompatActivity() {
         )
         listapedidos.add(info)
         Toast.makeText(this,"Pedido Guardado",Toast.LENGTH_LONG).show()
+    }
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.getItemId() == R.id.opt1) {
+            Toast.makeText(this, "Ya estas en la opcion", Toast.LENGTH_LONG).show()
+        }
+        if (item.getItemId() == R.id.opt2) {
+            val ver = Intent(this, ver::class.java)
+            startActivity(ver)
+        }
+        if (item.getItemId() == R.id.opt3) {
+            val modificar = Intent(this, modificar::class.java)
+            startActivity(modificar)
+        }
+        return super.onOptionsItemSelected(item)
     }
 }

@@ -1,5 +1,8 @@
 package com.example.cafemob
 
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -8,10 +11,13 @@ import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class tarjeta : AppCompatActivity() {
+    private val REQUEST_CALL = 1
     lateinit var NombreC : TextView
     lateinit var CorreoC: TextView
     lateinit var NumTelC: TextView
@@ -45,11 +51,20 @@ class tarjeta : AppCompatActivity() {
         NumTelC.text=item.numerotel
         TipoBC.text=item.tipobebida
         SizeC.text=item.size
-
+        LlevarC.text=if(item.llevar) "Si" else "No"
+        ObsC.text=item.obser
+        TotalC.text=item.costo.toString()
 
     }
 
     fun marcar() {
-        TODO("Not yet implemented")
+        if(ContextCompat.checkSelfPermission(this, android.Manifest.permission.CALL_PHONE)!= PackageManager.PERMISSION_GRANTED){
+            ActivityCompat.requestPermissions(this,arrayOf(android.Manifest.permission.CALL_PHONE),REQUEST_CALL)
+        }
+        else{
+            val intent = Intent(Intent.ACTION_CALL)
+            intent.data=Uri.parse("tel:"+NumTelC.text.toString())
+            startActivity(intent)
+        }
     }
 }
