@@ -30,6 +30,8 @@ class modificar : AppCompatActivity() {
     lateinit var LlevarMOD: CheckBox
     lateinit var ObsMOD: EditText
     lateinit var TotalMOD : EditText
+    lateinit var FechapedMOD : EditText
+    lateinit var HorapedMOD: EditText
     private var currentNode: Node? = null
 
     val tipob = arrayOf("Espresso", "Americano", "Cappuccino", "Latte")
@@ -51,6 +53,8 @@ class modificar : AppCompatActivity() {
         LlevarMOD = findViewById<CheckBox>(R.id.llevarcheckMod)
         ObsMOD = findViewById<EditText>(R.id.observacionesMod)
         TotalMOD = findViewById<EditText>(R.id.totalMod)
+        FechapedMOD = findViewById<EditText>(R.id.fechpedMod)
+        HorapedMOD = findViewById<EditText>(R.id.horapedMod)
         val toolbar : Toolbar=findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
@@ -103,6 +107,9 @@ class modificar : AppCompatActivity() {
             LlevarMOD.setText(if(data.llevar) "Si" else "No")
             ObsMOD.setText(data.obser)
             TotalMOD.setText(data.costo.toString())
+            FechapedMOD.setText(data.fechpe)
+            HorapedMOD.setText(data.horape)
+
 
             val tipoIndex = tipob.indexOf(data.tipobebida)
             if (tipoIndex >= 0) TipoBMOD.setSelection(tipoIndex)
@@ -129,7 +136,9 @@ class modificar : AppCompatActivity() {
                 tipobebida = TipoBMOD.selectedItem.toString(),
                 llevar = LlevarMOD.isChecked,
                 size = SizeMOD.selectedItem.toString(),
-                obser = ObsMOD.text.toString()
+                obser = ObsMOD.text.toString(),
+                fechpe = FechapedMOD.text.toString(),
+                horape = HorapedMOD.text.toString()
             )
 
             val index = pedidos.listapedidos.indexOfFirst { it == node.itemData }
@@ -159,6 +168,14 @@ class modificar : AppCompatActivity() {
         if (item.getItemId() == R.id.opt4){
             val eliminar = Intent(this, eliminar::class.java)
             startActivity(eliminar)
+        }
+        if (item.getItemId() == R.id.opt6){
+            val creadores = Intent(this, creadores::class.java)
+            startActivity(creadores)
+        }
+        if (item.getItemId() == R.id.opt7){
+            val contacto = Intent(this, contacto::class.java)
+            startActivity(contacto)
         }
         return super.onOptionsItemSelected(item)
     }

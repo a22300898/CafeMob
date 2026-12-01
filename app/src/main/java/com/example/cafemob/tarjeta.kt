@@ -27,6 +27,8 @@ class tarjeta : AppCompatActivity() {
     lateinit var LlevarC: TextView
     lateinit var ObsC: TextView
     lateinit var TotalC: TextView
+    lateinit var FechaC: TextView
+    lateinit var HoraC: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -40,6 +42,8 @@ class tarjeta : AppCompatActivity() {
         LlevarC = findViewById<TextView>(R.id.llevarCard)
         ObsC = findViewById<TextView>(R.id.observacionesCard)
         TotalC = findViewById<TextView>(R.id.totalCard)
+        FechaC = findViewById<TextView>(R.id.fechapediCard)
+        HoraC = findViewById<TextView>(R.id.horapedCard)
 
         Marcar.setOnClickListener { marcar() }
 
@@ -54,6 +58,8 @@ class tarjeta : AppCompatActivity() {
         LlevarC.text=if(item.llevar) "Si" else "No"
         ObsC.text=item.obser
         TotalC.text=item.costo.toString()
+        FechaC.text=item.fechpe
+        HoraC.text=item.horape
 
     }
 
