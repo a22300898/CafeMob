@@ -50,6 +50,14 @@ class ver : AppCompatActivity() {
             val eliminar = Intent(this, eliminar::class.java)
             startActivity(eliminar)
         }
+        if (item.getItemId() == R.id.opt6){
+            val creadores = Intent(this, creadores::class.java)
+            startActivity(creadores)
+        }
+        if (item.getItemId() == R.id.opt7){
+            val contacto = Intent(this, contacto::class.java)
+            startActivity(contacto)
+        }
         return super.onOptionsItemSelected(item)
     }
 }

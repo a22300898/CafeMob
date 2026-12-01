@@ -29,4 +29,13 @@
         android:title="Cerrar Sesion"
         app:showAsAction="always"
         android:icon="@drawable/log_out"/>
+
+    <item
+        android:id="@+id/opt6"
+        android:title="Creadores"/>
+
+    <item
+        android:id="@+id/opt7"
+        android:title="Contacto"/>
+
 </menu>

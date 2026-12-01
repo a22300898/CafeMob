@@ -74,6 +74,14 @@ class eliminar : AppCompatActivity() {
         if (item.getItemId() == R.id.opt4){
             Toast.makeText(this, "Ya estas en la opcion", Toast.LENGTH_LONG).show()
         }
+        if (item.getItemId() == R.id.opt6){
+            val creadores = Intent(this, creadores::class.java)
+            startActivity(creadores)
+        }
+        if (item.getItemId() == R.id.opt7){
+            val contacto = Intent(this, contacto::class.java)
+            startActivity(contacto)
+        }
         return super.onOptionsItemSelected(item)
     }
 }

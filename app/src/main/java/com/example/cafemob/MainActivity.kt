@@ -30,6 +30,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var Llevar: CheckBox
     lateinit var Obs: EditText
     lateinit var Total : EditText
+    lateinit var Fechaped: EditText
+    lateinit var Horaped: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +48,8 @@ class MainActivity : AppCompatActivity() {
         Llevar = findViewById<CheckBox>(R.id.llevarcheckMain)
         Obs = findViewById<EditText>(R.id.observacionesMain)
         Total = findViewById<EditText>(R.id.totalMain)
+        Fechaped = findViewById<EditText>(R.id.fechpedMain)
+        Horaped = findViewById<EditText>(R.id.horapedMain)
         val toolbar : Toolbar=findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
@@ -73,7 +77,9 @@ class MainActivity : AppCompatActivity() {
             tipobebida = TipoB.selectedItem.toString(),
             llevar = Llevar.isChecked,
             size = Size.selectedItem.toString(),
-            obser = Obs.text.toString()
+            obser = Obs.text.toString(),
+            fechpe = Fechaped.text.toString(),
+            horape = Horaped.text.toString()
         )
         listapedidos.add(info)
         Toast.makeText(this,"Pedido Guardado",Toast.LENGTH_LONG).show()
@@ -97,6 +103,14 @@ class MainActivity : AppCompatActivity() {
         if (item.getItemId() == R.id.opt4){
             val eliminar = Intent(this, eliminar::class.java)
             startActivity(eliminar)
+        }
+        if (item.getItemId() == R.id.opt6){
+            val creadores = Intent(this, creadores::class.java)
+            startActivity(creadores)
+        }
+        if (item.getItemId() == R.id.opt7){
+            val contacto = Intent(this, contacto::class.java)
+            startActivity(contacto)
         }
         return super.onOptionsItemSelected(item)
     }

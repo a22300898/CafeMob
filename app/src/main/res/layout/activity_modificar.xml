@@ -67,6 +67,38 @@
         android:textColor="@color/white"
         android:gravity="center"/>
 
+    <EditText
+        android:layout_marginTop="5dp"
+        android:id="@+id/fechpedMod"
+        android:background="@color/textos"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:ems="10"
+        android:inputType="date"
+        android:hint="fecha del pedido"
+        android:textColorHint="@color/white"
+        android:textColor="@color/white"
+        android:gravity="center"/>
+
+    <EditText
+        android:layout_marginTop="5dp"
+        android:id="@+id/horapedMod"
+        android:background="@color/textos"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_weight="1"
+        android:ems="10"
+        android:inputType="time"
+        android:hint="hora del pedido"
+        android:textColorHint="@color/white"
+        android:textColor="@color/white"
+        android:gravity="center"/>
+
     <Spinner
         android:layout_marginTop="5dp"
         android:id="@+id/tipobebidaMod"

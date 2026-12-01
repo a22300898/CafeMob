@@ -6,7 +6,9 @@ data class datos(
     val tipobebida: String,
     val llevar: Boolean = false,
     val size: String,
-    val obser: String
+    val obser: String,
+    val fechpe: String,
+    val horape: String
 )
 {
     var marcado: Boolean = false
