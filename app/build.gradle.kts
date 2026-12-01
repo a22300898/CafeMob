@@ -43,4 +43,5 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     implementation("pl.droidsonroids.gif:android-gif-drawable:1.2.28")
+    implementation("com.android.volley:volley:1.2.1")
 }

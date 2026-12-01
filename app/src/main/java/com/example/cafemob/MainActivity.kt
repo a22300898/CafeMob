@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun guardar() {
+
         val info = datos(
             nombre = Nombre.text.toString(),
             correo = Correo.text.toString(),

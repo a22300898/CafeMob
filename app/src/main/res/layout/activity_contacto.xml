@@ -8,7 +8,9 @@
     android:background="#e7c196"
     android:orientation="vertical"
     android:gravity="center"
-    tools:context=".contacto">
+    tools:context=".contacto"
+    android:fitsSystemWindows="true">
+    >
 
     <include
         android:id="@+id/toolbar"
