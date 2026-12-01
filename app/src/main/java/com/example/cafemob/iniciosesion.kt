@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
+import android.view.PixelCopy
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -12,6 +13,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.android.volley.toolbox.JsonObjectRequest
+import com.android.volley.toolbox.Volley
+import com.android.volley.Request
 import org.json.JSONObject
 
 class iniciosesion : AppCompatActivity() {
@@ -37,7 +41,42 @@ class iniciosesion : AppCompatActivity() {
     }
 
     fun iniciar() {
-        if (usuario.text.toString() == "Usuario" && contra.text.toString() == "12345") {
+        val url = "http://10.219.53.214/pedidos_bd/ingreso.php"
+
+        val parametros = JSONObject()
+        parametros.put("urs", usuario.text.toString())
+        parametros.put("pass", contra.text.toString())
+
+        val pet = JsonObjectRequest(
+            Request.Method.POST, url,parametros,
+            { response -> Log.d("RESPUESTA", response.toString())
+
+                Toast.makeText(this, response.toString(), Toast.LENGTH_LONG).show()
+
+                // Si el campo "usr" de la respuesta es distinto de -1, el login fue correcto
+                if (response.getInt("urs") != -1) {
+                    // Prepara el paso a la pantalla principal
+                    val i = Intent(this,MainActivity::class.java)
+                    // Abre el editor del archivo SharedPreferences "sesion"
+                    val editor = archivo.edit()
+                    // Guarda el id del usuario para usarlo después
+                    editor.putInt("id_usuario", response.getInt("urs"))
+                    // Confirma el guardado (sin apply no se guarda)
+                    editor.apply()
+
+                    startActivity(i)
+                    // Cierra la pantalla de login para que no se pueda volver con el botón atrás
+                    finish()
+                }
+            },
+            { error ->
+                Log.e("ERROR_VALLEY", error.toString())
+                Toast.makeText(this, error.toString(), Toast.LENGTH_LONG).show()
+            }
+        )
+        Volley.newRequestQueue(this).add(pet)
+
+        /*if (usuario.text.toString() == "Usuario" && contra.text.toString() == "12345") {
             val inicio = Intent(this, MainActivity::class.java)
             val editor = archivo.edit()
             editor.putString("usuario", "Usuario")
@@ -51,6 +90,6 @@ class iniciosesion : AppCompatActivity() {
             contra.setText("")
 
             Toast.makeText(this, "Usuario o contraseña no valida", Toast.LENGTH_LONG).show()
-        }
+        }*/
     }
 }
